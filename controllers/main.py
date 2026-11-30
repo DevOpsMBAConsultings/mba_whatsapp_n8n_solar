@@ -17,16 +17,29 @@ class WhatsAppN8nSolarController(WhatsAppN8nController):
                 "sale.action_report_saleorder", [order.id]
             )
             if pdf_bytes:
-                media_id = account.upload_media(pdf_bytes, f"{order.name}.pdf", "application/pdf")
+                filename = f"{order.name}.pdf"
+                caption = f"Cotización {order.name}"
+                media_id = account.upload_media(pdf_bytes, filename, "application/pdf")
                 if media_id:
-                    account.send_media_to_phone(
+                    res = account.send_media_to_phone(
                         channel.whatsapp_number,
                         media_id,
                         media_type="document",
-                        filename=f"{order.name}.pdf",
-                        caption=f"Cotización {order.name}",
+                        filename=filename,
+                        caption=caption,
                     )
-                    return True
+                    if res and not res.get("error"):
+                        agent_user = (account.notify_user_ids[:1] or request.env.ref("base.user_admin").sudo()).sudo()
+                        channel.with_user(agent_user).sudo().with_context(
+                            whatsapp_no_dispatch=True,
+                            whatsapp_n8n_reply=True,
+                        ).message_post(
+                            body=caption,
+                            attachments=[(filename, pdf_bytes)],
+                            message_type="comment",
+                            subtype_xmlid="mail.mt_comment",
+                        )
+                        return True
         except Exception as ex_pdf:
             _logger.warning("No se pudo enviar PDF de cotización %s por WhatsApp: %s", order.name, ex_pdf)
         return False
