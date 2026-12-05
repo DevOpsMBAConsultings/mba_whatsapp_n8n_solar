@@ -1,6 +1,6 @@
 {
     "name": "WhatsApp n8n - Vertical Solar & Ventas (MBA Consultings)",
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Discuss/WhatsApp",
     "summary": "Endpoints de negocio (CRM, Ventas, Inventario, Contactos y Dimensionamiento Solar) para bots n8n.",
     "author": "MBA Consultings",
