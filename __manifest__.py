@@ -5,7 +5,7 @@
     "summary": "Endpoints de negocio (CRM, Ventas, Inventario, Contactos y Dimensionamiento Solar) para bots n8n.",
     "author": "MBA Consultings",
     "license": "LGPL-3",
-    "depends": ["mba_whatsapp_n8n", "crm", "sale", "mba_solar_systems"],
+    "depends": ["mba_whatsapp_n8n", "mba_whatsapp_crm", "mba_whatsapp_sale", "mba_whatsapp_solar"],
     "data": [],
     "installable": True,
     "application": False,
